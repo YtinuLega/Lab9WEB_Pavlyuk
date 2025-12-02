@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout Grid - Павлюк</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; }
+
+        .grid-container {
+            display: grid;
+            height: 100vh;
+            gap: 3px;
+            grid-template-columns: 1fr 1fr 1fr 1fr; 
+            grid-template-rows: 100px 1fr 1fr 80px; 
+            
+            grid-template-areas: 
+                "header header header header"
+                "left   mid    mid    right"
+                "left2  mid2   mid2   right"
+                "footer footer footer footer";
+        }
+
+        .block {
+            border: 1px solid white;
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+        }
+
+        .header { grid-area: header; background: #5B9BD5; }
+        .teal   { grid-area: left;   background: #4ECDC4; }
+        .green  { grid-area: left2;  background: #2E8B57; }
+        .pink   { grid-area: mid;    background: #E06B6B; }
+        .yellow { grid-area: mid2;   background: #FFC000; }
+        .grey   { grid-area: right;  background: #707C82; }
+        .footer { grid-area: footer; background: #C55A11; }
+
+        @media (max-width: 750px) {
+            .grid-container {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+                grid-template-areas: 
+                    "header header"
+                    "left   left"
+                    "left2  left2"
+                    "mid    mid"
+                    "mid2   mid2"
+                    "right  right"
+                    "footer footer";
+            }
+            .block { min-height: 100px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="block header">Header</div>
+        <div class="block teal">Grid 1</div>
+        <div class="block green">Grid 2</div>
+        <div class="block pink">Grid 3</div>
+        <div class="block yellow">Grid 4</div>
+        <div class="block grey">Grid Sidebar</div>
+        <div class="block footer">Footer</div>
+    </div>
+</body>
+</html>

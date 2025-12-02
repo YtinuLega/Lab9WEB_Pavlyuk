@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout Float - Павлюк</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; }
+        
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        .block {
+            border: 1px solid white;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+
+        /* Кольори з макету */
+        .header { background: #5B9BD5; height: 100px; width: 100%; clear: both; }
+        .teal { background: #4ECDC4; height: 150px; }
+        .green { background: #2E8B57; height: 150px; }
+        .pink { background: #E06B6B; height: 150px; }
+        .yellow { background: #FFC000; height: 150px; }
+        .grey { background: #707C82; height: 303px; }
+        .footer { background: #C55A11; height: 80px; width: 100%; clear: both; }
+
+        .column {
+            float: left;
+            margin-right: 3px;
+        }
+        
+        .col-1 { width: calc(25% - 3px); }
+        .col-2 { width: calc(50% - 3px); }
+        .col-3 { width: 25%; margin-right: 0; }
+
+        @media (max-width: 950px) {
+            .col-1, .col-2, .col-3 { width: 100%; float: none; }
+            .grey { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="block header">Header</div>
+        
+        <div class="main-content">
+            <div class="column col-1">
+                <div class="block teal">Float</div>
+                <div class="block green">Float</div>
+            </div>
+            
+            <div class="column col-2">
+                <div class="block pink">Float</div>
+                <div class="block yellow">Float</div>
+            </div>
+
+            <div class="column col-3">
+                <div class="block grey">Float Sidebar</div>
+            </div>
+        </div>
+
+        <div class="block footer">Footer</div>
+    </div>
+</body>
+</html>
